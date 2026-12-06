@@ -1,0 +1,95 @@
+const careerData = {
+  liverpool: {
+    years: "2020 – 2025",
+    appearances: 182,
+    goals: 65,
+    trophies: "4 Major Titles"
+  },
+  wolves: {
+    years: "2017 – 2020",
+    appearances: 131,
+    goals: 44,
+    trophies: "Championship Title"
+  },
+  portugal: {
+    years: "2019 – 2025",
+    appearances: 49,
+    goals: 14,
+    trophies: "2x Nations League"
+  },
+  early: {
+    years: "2014 – 2017",
+    appearances: 85,
+    goals: 27,
+    trophies: "Paços & FC Porto"
+  }
+};
+
+const statsDisplay = document.getElementById("stats-display");
+const tabButtons = document.querySelectorAll(".tab-btn");
+
+function renderStats(teamKey) {
+  const data = careerData[teamKey];
+  statsDisplay.innerHTML = `
+    <div class="stat-box">
+      <div class="stat-value">${data.years}</div>
+      <div class="stat-label">Years Active</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value">${data.appearances}</div>
+      <div class="stat-label">Appearances</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value">${data.goals}</div>
+      <div class="stat-label">Goals Scored</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value" style="font-size: 1.25rem; padding-top: 0.5rem;">${data.trophies}</div>
+      <div class="stat-label">Highlight</div>
+    </div>
+  `;
+}
+
+tabButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    tabButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderStats(btn.dataset.team);
+  });
+});
+
+// Initialize default view
+renderStats("liverpool");
+
+// Tribute Wall Functionality
+const tributeForm = document.getElementById("tribute-form");
+const tributeList = document.getElementById("tribute-list");
+
+const defaultTributes = [
+  { name: "Anfield Kop", message: "Oh, he wears the number 20! Forever in our hearts, Diogo. YNWA." },
+  { name: "Seleção Fans, Porto", message: "Thank you for every goal and every memory for Portugal." }
+];
+
+function addTributeCard(name, message) {
+  const div = document.createElement("div");
+  div.className = "tribute-item";
+  div.innerHTML = `<strong>${escapeHTML(name)}</strong><span>${escapeHTML(message)}</span>`;
+  tributeList.prepend(div);
+}
+
+function escapeHTML(str) {
+  return str.replace(/[&<>"']/g, (m) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+defaultTributes.forEach((t) => addTributeCard(t.name, t.message));
+
+tributeForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const nameInput = document.getElementById("fan-name");
+  const msgInput = document.getElementById("fan-message");
+  addTributeCard(nameInput.value.trim(), msgInput.value.trim());
+  nameInput.value = "";
+  msgInput.value = "";
+});
